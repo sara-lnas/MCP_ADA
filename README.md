@@ -42,3 +42,30 @@ Windows: `C:\\caminho\\venv\\Scripts\\python.exe`.
 
 O banco `vagas.db` é criado na pasta do servidor (ou em `VAGAS_DB`, se definida).
 **Atenção:** em stdio nunca use `print()` no servidor; use `logging`.
+
+## Rodando com Docker
+
+O servidor usa stdio, então o container roda em modo interativo (`-i`), sem `-t`.
+O banco fica no volume `vagas-data`, montado em `/data`, para não perder as vagas.
+
+```bash
+# 1. Construir a imagem (dentro da pasta do projeto)
+docker build -t cacador-de-vagas .
+
+# 2. Testar no Inspector (requer Node.js)
+npx @modelcontextprotocol/inspector docker run -i --rm -v vagas-data:/data cacador-de-vagas
+```
+
+### Claude Desktop com Docker
+Não precisa de venv nem de caminhos absolutos:
+```json
+{
+  "mcpServers": {
+    "cacador-de-vagas": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-v", "vagas-data:/data", "cacador-de-vagas"]
+    }
+  }
+}
+```
+Reinicie o Claude Desktop. O Docker Desktop precisa estar aberto.

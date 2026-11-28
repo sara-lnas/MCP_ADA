@@ -81,10 +81,11 @@ ul{padding-left:1.2em}li{margin-bottom:6px}
 <tr><td>Dados</td><td>SQLite (<code>vagas.db</code>), tabelas <code>vagas</code> e <code>perfil</code></td></tr>
 <tr><td>Tools</td><td>7: adicionar, buscar, atualizar status, definir perfil, ranquear, follow-ups, funil</td></tr>
 <tr><td>Ranking</td><td>% de tecnologias da vaga que domino, +10 pontos se a modalidade bate</td></tr>
+<tr><td>Empacotamento</td><td>Docker (<code>python:3.12-slim</code>), banco em volume <code>/data</code>, <code>docker run -i</code></td></tr>
 <tr><td>Validação</td><td>status restrito a 6 valores; mensagens claras de erro</td></tr>
 </table>
-<pre>pip install -r requirements.txt
-mcp dev server.py        # testar no Inspector</pre>
+<pre>docker build -t cacador-de-vagas .
+docker run -i --rm -v vagas-data:/data cacador-de-vagas</pre>
 </section>
 
 <section class="page">
