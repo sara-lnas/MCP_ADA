@@ -1,8 +1,21 @@
 # Caçador de Vagas (MCP local)
 
+Projeto final **"Meu conector, minha vida"** · Sara Letícia · ADA TECH / 1759
+
 Servidor MCP em Python que organiza a busca de emprego direto pelo Claude: salva vagas,
 filtra, ranqueia pelo meu perfil, remove duplicadas e avisa quais candidaturas estão sem
 resposta. Os dados ficam 100% locais, em SQLite.
+
+## O problema
+
+Procurar emprego tem volume: dezenas de vagas, cada uma com empresa, tecnologias e
+modalidade. Com tudo espalhado entre favoritos, prints e e-mails, é fácil esquecer onde me
+candidatei, não cobrar retorno e comparar vagas no achismo. Este conector junta tudo num
+lugar só e deixa eu consultar em linguagem natural.
+
+```
+Eu → Claude Desktop → Servidor MCP (Docker) → SQLite (volume)
+```
 
 ## Estrutura
 
@@ -11,9 +24,10 @@ resposta. Os dados ficam 100% locais, em SQLite.
 ├── requirements.txt     # dependências (mcp[cli] < 2)
 ├── Dockerfile           # imagem do servidor
 ├── .dockerignore / .gitignore
-├── prompts.md           # prompts de utilização (modelo CPTF) com perguntas e respostas
-├──apresentacao.html    # panfleto de apresentação (7 páginas)
-└── src/img/            # capturas de tela dos testes no Claude Desktop
+├── prompts.md           # prompts de utilização (modelo CPTF), perguntas e respostas
+├── apresentacao.html    # apresentação do projeto (7 páginas)
+├── apresentacao.pdf     # mesma apresentação em PDF
+└── src/img/             # capturas de tela dos testes no Claude Desktop
 ```
 
 ## Requisitos
@@ -96,6 +110,18 @@ Windows: `"command": "C:\\caminho\\venv\\Scripts\\python.exe"`.
 
 Status válidos: `interessada`, `candidatado`, `entrevista`, `oferta`, `recusada`, `descartada`.
 
+## Demonstração
+
+Prompt no modelo CPTF (Contexto, Persona, Tarefa, Formato) e a resposta do Claude usando as
+tools do servidor:
+
+| Prompt | Resposta |
+|---|---|
+| ![Prompt CPTF](src/img/img_prompt.png) | ![Resposta do Claude](src/img/img_resposta.png) |
+
+Mais exemplos, com prints, em [`prompts.md`](prompts.md). A apresentação completa está em
+[`apresentacao.pdf`](apresentacao.pdf).
+
 ## Exemplos de uso
 
 Em uma conversa com o Claude:
@@ -104,8 +130,6 @@ Em uma conversa com o Claude:
 - "Minhas habilidades são python, sql e docker. Qual vaga combina mais comigo?"
 - "Me candidatei na vaga 1." / "Como está meu funil?"
 - "Remova as vagas duplicadas."
-
-Prompts completos no modelo CPTF, com respostas, estão em [`prompts.md`](prompts.md).
 
 ## Dados
 
