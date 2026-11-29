@@ -3,4 +3,5 @@ __pycache__/
 *.db
 .git/
 prompts.md
+*.png
 apresentacao.html

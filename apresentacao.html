@@ -1,110 +1,195 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caçador de Vagas - Meu conector, minha vida</title>
+<title>Caçador de Vagas · Meu conector, minha vida</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#16233b;--paper:#f6f7f9;--mark:#ffd84d;--muted:#5b667a;--line:#d5dae3;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--ink:#eef1f6;--paper:#121a2b;--muted:#a3adc0;--line:#2c3850;--card:#1a2438}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
-.page{max-width:820px;min-height:100vh;margin:0 auto;padding:56px 40px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
-h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 20px}
-h1{font-size:3.2rem}h2{font-size:2rem}
-mark{background:var(--mark);color:#16233b;padding:0 .15em}
-p{max-width:62ch;margin:0 0 14px}
+:root{--bg:#F5F9EC;--mint:#D6F5D2;--mint2:#B9EBB2;--ink:#1D2430;--tape:#4B5058;--muted:#4F5A56}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{font-size:16px}
+body{margin:0;background:#dfe6d3;color:var(--ink);font:1rem/1.5 "Poppins","Segoe UI",Arial,sans-serif}
+.page{position:relative;min-height:100vh;padding:40px max(36px,5vw) 48px;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.top{display:flex;justify-content:space-between;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);position:relative;z-index:2}
+.logo{height:34px}
+.body{position:relative;z-index:2;margin:auto 0;padding:34px 0 10px}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.05}
+h1{font-size:clamp(3rem,7.4vw,5.6rem);letter-spacing:-.02em;text-transform:uppercase}
+h2{font-size:clamp(1.9rem,3.8vw,2.7rem);text-transform:uppercase;letter-spacing:-.01em;margin-bottom:34px}
+h2 small{display:block;font:600 .74rem "Poppins",sans-serif;letter-spacing:.18em;color:var(--muted);margin-bottom:8px}
+h3{font-size:1rem;text-transform:uppercase;text-align:center;margin-bottom:10px}
+p{margin:0 0 10px}
+.lead{font-size:1.2rem;font-weight:600;line-height:1.35;max-width:30ch}
 .muted{color:var(--muted)}
-code,pre{font-family:Consolas,Menlo,monospace;font-size:.88rem}
-pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto;border-radius:4px}
-.funnel{margin:28px 0}
-.funnel div{height:34px;margin:6px 0;background:var(--ink);color:var(--paper);padding:3px 12px;border-radius:2px;font-size:.9rem}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
-.flow span{background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:4px}
-.flow b{color:var(--muted)}
-table{border-collapse:collapse;width:100%;font-size:.92rem;margin:12px 0}
-td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-.chat{border-left:4px solid var(--mark);padding:4px 16px;margin:14px 0;background:var(--card)}
-.chat small{color:var(--muted)}
-ul{padding-left:1.2em}li{margin-bottom:6px}
-@page{size:A4;margin:0}
-@media print{.page{min-height:100vh;page-break-after:always;border:0;padding:48px}}
-@media (max-width:600px){.page{padding:36px 20px}h1{font-size:2.3rem}}
+mark{background:var(--mint2);color:var(--ink);padding:0 .25em;border-radius:6px}
+.grid{display:grid;gap:30px 26px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{position:relative;background:var(--mint);border-radius:22px;padding:28px 24px 20px;font-size:.92rem}
+.card::before{content:"";position:absolute;top:-13px;left:50%;width:92px;height:27px;margin-left:-46px;transform:rotate(-4deg);background:radial-gradient(circle,rgba(255,255,255,.4) 1.2px,transparent 1.6px) 0 0/8px 8px,var(--tape)}
+.grid>.card:nth-child(even)::before{transform:rotate(3deg);margin-left:-20px}
+.grid>.card:nth-child(3n)::before{margin-left:-70px;transform:rotate(-7deg)}
+.card.dk{background:var(--ink);color:#D8F3D3}
+.card.dk::before{background:radial-gradient(circle,rgba(0,0,0,.18) 1.2px,transparent 1.6px) 0 0/8px 8px,#CFD8CB}
+.card ul{margin:0;padding-left:1.15em}.card li{margin-bottom:5px}
+.num{font-weight:800;font-size:2.1rem;line-height:1;text-align:center;margin-bottom:6px}
+.card p.muted{text-align:center}
+.doodle{position:absolute;z-index:1;color:#3A3F46;pointer-events:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.doodle.f{fill:currentColor;stroke:none}
+.flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1.2fr 34px 1fr;align-items:center;gap:6px;margin-bottom:34px}
+.flow .card{text-align:center;font-weight:600;padding:22px 12px 16px}
+.flow .arr{font-weight:800;font-size:1.6rem;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+td,th{padding:7px 8px;border-bottom:1px solid rgba(29,36,48,.16);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+td:first-child{font-weight:600;white-space:nowrap}
+code{font-family:Consolas,Menlo,monospace;font-size:.84em;background:rgba(255,255,255,.55);padding:1px 6px;border-radius:5px}
+pre{margin:0;font:.78rem/1.6 Consolas,Menlo,monospace;overflow-x:auto;white-space:pre}
+pre .c{color:#7FB9A0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips code{background:var(--ink);color:var(--mint)}
+.cptf div{display:grid;grid-template-columns:86px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid rgba(29,36,48,.16);font-size:.86rem}
+.cptf div:last-child{border:0}.cptf b{text-transform:uppercase;font-size:.74rem;letter-spacing:.06em}
+.shot{border:2.5px dashed var(--tape);border-radius:20px;min-height:112px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.82rem;text-align:center;padding:10px;background:rgba(255,255,255,.5)}
+.shot img{max-width:100%;border-radius:14px}
+.end{font-weight:800;font-size:1.15rem;margin-top:30px;text-align:center}
+@media (max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg)}}
+@page{size:A4 landscape;margin:0}
+@media print{html{font-size:12.5px}body{background:none}
+.page{width:297mm;height:210mm;min-height:0;padding:12mm 16mm;page-break-after:always}
+.page:last-child{page-break-after:auto}}
 </style></head><body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ast" viewBox="0 0 40 40"><path d="M20 3v34M3 20h34M8 8l24 24M32 8L8 32"/></symbol>
+<symbol id="spk" viewBox="0 0 40 40"><path d="M20 2l4 14 14 4-14 4-4 14-4-14L2 20l14-4z"/></symbol>
+<symbol id="arc" viewBox="0 0 120 70"><path d="M6 60C28 8 80 6 112 34M96 20l17 14-21 6"/></symbol>
+<symbol id="sqg" viewBox="0 0 130 40"><path d="M5 22C20 0 30 42 46 20S72 0 88 20s28 18 38-2"/></symbol>
+</defs></svg>
+
 <section class="page">
-<p class="muted">Projeto final · Meu conector, minha vida</p>
-<h1>Caçador de <mark>Vagas</mark></h1>
-<p>Um servidor MCP local que transforma o Claude no organizador da minha busca de emprego.</p>
-<div class="funnel" aria-label="Funil de candidaturas">
-<div style="width:100%">interessada</div><div style="width:75%">candidatado</div>
-<div style="width:50%">entrevista</div><div style="width:28%">oferta</div></div>
-<p class="muted">[Seu nome] · [Curso / turma] · Novembro de 2026</p>
+<svg class="doodle" style="top:7%;right:6%;width:90px;height:60px"><use href="#sqg"/></svg>
+<svg class="doodle" style="bottom:9%;left:4%;width:56px;height:56px"><use href="#ast"/></svg>
+<svg class="doodle f" style="top:36%;left:48%;width:26px;height:26px"><use href="#spk"/></svg>
+<svg class="doodle" style="bottom:12%;right:44%;width:110px;height:64px"><use href="#arc"/></svg>
+<div class="top"><span>Projeto final · Meu conector, minha vida</span><span>01 / 07</span></div>
+<div class="body grid g2" style="align-items:center">
+<div><h1>Caçador<br>de vagas</h1>
+<p class="lead" style="margin-top:22px">Um servidor MCP local que transforma o Claude no organizador da minha busca de emprego.</p>
+<p class="muted" style="margin-top:26px;font-weight:600">Sara Letícia · ADA TECH / 1759 · Novembro de 2026</p></div>
+<div class="grid" style="gap:22px;justify-items:start" aria-label="Funil de candidaturas">
+<div class="card" style="width:100%"><h3 style="margin:0">Interessada</h3></div>
+<div class="card" style="width:80%"><h3 style="margin:0">Candidatado</h3></div>
+<div class="card" style="width:58%"><h3 style="margin:0">Entrevista</h3></div>
+<div class="card dk" style="width:38%"><h3 style="margin:0">Oferta</h3></div></div>
+</div>
 </section>
 
 <section class="page">
-<h2>Objetivo e necessidade</h2>
-<p><b>Objetivo:</b> reunir num só lugar todas as vagas que eu encontro e conversar com elas em linguagem natural, sem planilha e sem abrir dez abas.</p>
-<p>Procurar emprego é um trabalho com volume: dezenas de vagas, cada uma com empresa, tecnologias, modalidade e prazo. Quem não organiza perde oportunidades, esquece de cobrar retorno e candidata-se a vagas que nem combinam com seu perfil.</p>
-<p><mark>Minha necessidade:</mark> saber, a qualquer momento, quais vagas valem meu tempo, em que etapa cada uma está e quem eu preciso cobrar hoje.</p>
+<svg class="doodle" style="top:9%;right:5%;width:50px;height:50px"><use href="#ast"/></svg>
+<svg class="doodle" style="bottom:8%;left:3%;width:100px;height:36px"><use href="#sqg"/></svg>
+<div class="top"><span>Caçador de Vagas</span><span>02 / 07</span></div>
+<div class="body"><h2><small>Objetivo e necessidade</small>Saber onde cada vaga está</h2>
+<div class="grid g3">
+<div class="card"><h3>Objetivo</h3><p>Reunir todas as vagas num só lugar e conversar com elas em linguagem natural, sem planilha e sem dez abas abertas.</p></div>
+<div class="card"><h3>Necessidade</h3><p>Procurar emprego tem volume: dezenas de vagas, cada uma com empresa, tecnologias e modalidade. Sem organização, oportunidades se perdem.</p></div>
+<div class="card"><h3>Resultado esperado</h3><p>Saber a qualquer momento <mark>quais vagas valem meu tempo</mark>, em que etapa cada uma está e quem cobrar hoje.</p></div>
+</div></div>
 </section>
 
 <section class="page">
-<h2>O problema</h2>
-<p>Hoje minhas vagas estão espalhadas entre favoritos do navegador, prints, e-mails e anotações. O resultado:</p>
-<ul>
-<li>Não lembro em quais vagas já me candidatei.</li>
-<li>Não sei há quantos dias estou sem resposta de cada empresa.</li>
-<li>Comparo vagas "de cabeça", sem medir o que falta aprender para cada uma.</li>
-<li>Planilhas exigem esforço manual e eu acabo abandonando.</li>
-</ul>
-<p class="muted">Sem um sistema, a busca vira ansiedade; com um, vira um funil que posso acompanhar.</p>
+<svg class="doodle f" style="top:12%;right:8%;width:30px;height:30px"><use href="#spk"/></svg>
+<svg class="doodle" style="bottom:7%;right:5%;width:60px;height:60px"><use href="#ast"/></svg>
+<div class="top"><span>Caçador de Vagas</span><span>03 / 07</span></div>
+<div class="body"><h2><small>O problema</small>Antes do conector</h2>
+<div class="grid g4">
+<div class="card"><div class="num">01</div><h3>Vagas espalhadas</h3><p class="muted">Favoritos, prints, e-mails e anotações soltas.</p></div>
+<div class="card"><div class="num">02</div><h3>Candidaturas esquecidas</h3><p class="muted">Não lembro onde já me candidatei.</p></div>
+<div class="card"><div class="num">03</div><h3>Sem cobrar retorno</h3><p class="muted">Não sei há quantos dias espero resposta.</p></div>
+<div class="card"><div class="num">04</div><h3>Comparação no achismo</h3><p class="muted">Não sei o que falta aprender para cada vaga.</p></div>
+</div>
+<p class="end">Sem sistema, a busca vira ansiedade. Com um, vira <mark>funil</mark>.</p></div>
 </section>
 
 <section class="page">
-<h2>A solução</h2>
-<p>Eu converso com o Claude, e ele usa as ferramentas do meu servidor para guardar e consultar os dados. Tudo roda na minha máquina.</p>
-<div class="flow"><span>Eu</span><b>→</b><span>Claude Desktop</span><b>→</b><span>Servidor MCP (Python)</span><b>→</b><span>SQLite local</span></div>
-<table>
+<svg class="doodle" style="top:8%;right:7%;width:100px;height:36px"><use href="#sqg"/></svg>
+<div class="top"><span>Caçador de Vagas</span><span>04 / 07</span></div>
+<div class="body"><h2><small>A solução</small>Eu converso, o servidor guarda</h2>
+<div class="flow">
+<div class="card">Eu</div><div class="arr">→</div>
+<div class="card">Claude Desktop</div><div class="arr">→</div>
+<div class="card dk">Servidor MCP<br>em Docker</div><div class="arr">→</div>
+<div class="card">SQLite<br>(volume)</div></div>
+<div class="card"><table>
 <tr><th>Eu digo</th><th>Tool acionada</th></tr>
-<tr><td>"Salva essa vaga de analista de dados..."</td><td><code>adicionar_vaga</code></td></tr>
-<tr><td>"Qual vaga combina mais comigo?"</td><td><code>ranquear_vagas</code></td></tr>
-<tr><td>"Me candidatei na vaga 3."</td><td><code>atualizar_status</code></td></tr>
-<tr><td>"Quem não me respondeu ainda?"</td><td><code>followups_pendentes</code></td></tr>
-</table>
+<tr><td>“Salva essa vaga de analista de dados…”</td><td><code>adicionar_vaga</code></td></tr>
+<tr><td>“Qual vaga combina mais comigo?”</td><td><code>ranquear_vagas</code></td></tr>
+<tr><td>“Me candidatei na vaga 3.”</td><td><code>atualizar_status</code></td></tr>
+<tr><td>“Quem ainda não me respondeu?”</td><td><code>followups_pendentes</code></td></tr>
+<tr><td>“Remova as vagas duplicadas.”</td><td><code>remover_duplicadas</code></td></tr>
+</table></div></div>
 </section>
 
 <section class="page">
-<h2>Aspectos técnicos</h2>
-<table>
-<tr><td>Linguagem</td><td>Python 3.10+</td></tr>
-<tr><td>SDK</td><td><code>mcp</code> (FastMCP), decorador <code>@mcp.tool()</code></td></tr>
-<tr><td>Transporte</td><td>stdio (sem <code>print()</code>; logs em stderr)</td></tr>
-<tr><td>Dados</td><td>SQLite (<code>vagas.db</code>), tabelas <code>vagas</code> e <code>perfil</code></td></tr>
-<tr><td>Tools</td><td>7: adicionar, buscar, atualizar status, definir perfil, ranquear, follow-ups, funil</td></tr>
-<tr><td>Ranking</td><td>% de tecnologias da vaga que domino, +10 pontos se a modalidade bate</td></tr>
-<tr><td>Empacotamento</td><td>Docker (<code>python:3.12-slim</code>), banco em volume <code>/data</code>, <code>docker run -i</code></td></tr>
-<tr><td>Validação</td><td>status restrito a 6 valores; mensagens claras de erro</td></tr>
-</table>
-<pre>docker build -t cacador-de-vagas .
-docker run -i --rm -v vagas-data:/data cacador-de-vagas</pre>
+<svg class="doodle" style="top:7%;right:4%;width:46px;height:46px"><use href="#ast"/></svg>
+<div class="top"><span>Caçador de Vagas</span><span>05 / 07</span></div>
+<div class="body"><h2><small>Aspectos técnicos</small>Como foi construído</h2>
+<div class="grid g2" style="align-items:start">
+<div><div class="card"><table>
+<tr><td>Linguagem</td><td>Python 3.12</td></tr>
+<tr><td>SDK</td><td><code>mcp[cli]&lt;2</code> (FastMCP), <code>@mcp.tool()</code></td></tr>
+<tr><td>Transporte</td><td>stdio, logs em stderr, sem <code>print()</code></td></tr>
+<tr><td>Dados</td><td>SQLite: tabelas <code>vagas</code> e <code>perfil</code></td></tr>
+<tr><td>Docker</td><td><code>python:3.12-slim</code>, volume <code>vagas-data</code></td></tr>
+<tr><td>Ranking</td><td>% das tecnologias que domino, +10 se a modalidade bate</td></tr>
+<tr><td>Segurança</td><td>status validados e bloqueio de duplicatas</td></tr>
+<tr><td>Prompts</td><td>modelo CPTF</td></tr>
+</table></div>
+<div class="chips"><code>adicionar_vaga</code><code>buscar_vagas</code><code>atualizar_status</code><code>definir_perfil</code><code>ranquear_vagas</code><code>followups_pendentes</code><code>remover_vaga</code><code>remover_duplicadas</code><code>resumo_funil</code></div></div>
+<div class="card dk"><pre><span class="c"># construir a imagem</span>
+docker build -t mcp_ada .
+
+<span class="c"># rodar (stdio exige -i, nunca -t)</span>
+docker run -i --rm \
+  -v vagas-data:/data mcp_ada
+
+<span class="c"># claude_desktop_config.json</span>
+"command": "docker",
+"args": ["run","-i","--rm",
+  "-v","vagas-data:/data","mcp_ada"]</pre></div>
+</div></div>
 </section>
 
 <section class="page">
-<h2>Demonstração</h2>
-<div class="chat"><small>Eu</small><br>Minhas habilidades são Python, SQL e Docker, e prefiro remoto. Qual vaga combina mais comigo?</div>
-<div class="chat"><small>Claude (via ranquear_vagas)</small><br>77% - Analista de Dados Jr @ Acme (remoto). Faltam: power bi.<br>50% - Dev Backend @ Beta (híbrido). Faltam: aws, django.</div>
-<div class="chat"><small>Eu</small><br>Marque a vaga 1 como "contratado".</div>
-<div class="chat"><small>Claude</small><br>Status inválido. Use um destes: interessada, candidatado, entrevista, oferta, recusada, descartada.</div>
-<p class="muted">[Substitua por prints reais do seu Claude Desktop]</p>
+<svg class="doodle f" style="top:10%;left:46%;width:26px;height:26px"><use href="#spk"/></svg>
+<svg class="doodle" style="bottom:6%;right:4%;width:96px;height:34px"><use href="#sqg"/></svg>
+<div class="top"><span>Caçador de Vagas</span><span>06 / 07</span></div>
+<div class="body"><h2><small>Demonstração</small>Funcionando no Claude</h2>
+<div class="grid g2" style="align-items:start">
+<div class="card cptf"><h3>Prompt no modelo CPTF</h3>
+<div><b>Contexto</b><span>Estou procurando emprego na área de dados, tenho 4 vagas.</span></div>
+<div><b>Persona</b><span>Recrutador sênior, direto e honesto.</span></div>
+<div><b>Tarefa</b><span>Cadastrar, ranquear e dizer qual priorizar.</span></div>
+<div><b>Formato</b><span>Passos numerados, tabela e recomendação em 3 linhas.</span></div></div>
+<div class="card"><h3>Resposta do servidor</h3>
+<p><b>ranquear_vagas</b><br>80% Analista de Dados Jr @ Shopee · falta Data warehouse<br>83% Analista de Dados Jr @ Petroplus · falta Power Query</p>
+<p style="margin:0"><b>Caso de erro</b><br>Status inválido. Use um destes: interessada, candidatado, entrevista, oferta, recusada, descartada.</p></div>
+</div>
+<div class="grid g2" style="margin-top:22px;gap:22px">
+<div class="shot"><img src="src/img/img_ex1.png" height="100%"></div>
+<div class="shot"><img src="src/img/img_ex2.png" height="100%"></div></div>
+</div>
 </section>
 
 <section class="page">
-<h2>Evolução</h2>
-<ul>
-<li><b>Agora:</b> cadastro, busca, ranking por perfil, follow-ups e funil.</li>
-<li><b>Próximo:</b> importar vagas colando o texto do anúncio, para o Claude extrair título, empresa e tecnologias.</li>
-<li><b>Depois:</b> MCP resources com o currículo, para o Claude gerar cartas de apresentação sob medida; MCP prompts prontos para preparar entrevistas.</li>
-<li><b>Mais adiante:</b> lembretes de prazo, exportação para planilha e gráfico do funil.</li>
-</ul>
-<p><mark>Resultado esperado:</mark> menos tempo organizando, mais tempo candidatando, e nenhuma resposta esquecida.</p>
+<svg class="doodle" style="top:8%;right:5%;width:52px;height:52px"><use href="#ast"/></svg>
+<svg class="doodle" style="bottom:8%;left:3%;width:100px;height:36px"><use href="#sqg"/></svg>
+<div class="top"><span>Caçador de Vagas</span><span>07 / 07</span></div>
+<div class="body"><h2><small>Evolução</small>Do que fiz ao que vem</h2>
+<div class="grid g3">
+<div class="card"><h3>Feito</h3><ul><li>9 tools no servidor MCP</li><li>Ranking por perfil</li><li>Bloqueio e limpeza de duplicadas</li><li>Docker com dados persistentes</li></ul></div>
+<div class="card"><h3>Próximo</h3><ul><li>Importar vaga colando o anúncio</li><li>Resource com o meu currículo</li><li>Prompts MCP para entrevistas</li></ul></div>
+<div class="card"><h3>Depois</h3><ul><li>Lembretes de prazo</li><li>Exportar para planilha</li><li>Gráfico do funil</li></ul></div>
+</div>
+<div class="card dk" style="margin-top:34px"><h3>O que aprendi no caminho</h3><p style="margin:0;text-align:center">Fixar <code style="background:rgba(255,255,255,.14)">mcp&lt;2</code>, porque a versão 2 renomeou o FastMCP · nome da imagem Docker em minúsculas e igual no build e no JSON · banco em volume para não perder as vagas.</p></div>
+<p class="end">Menos tempo organizando, mais tempo candidatando, <mark>nenhuma resposta esquecida</mark>.</p></div>
 </section>
 </body></html>

@@ -53,6 +53,11 @@ def adicionar_vaga(titulo: str, empresa: str, link: str = "", local: str = "",
     Modalidade: remoto, híbrido ou presencial."""
     hoje = date.today().isoformat()
     with conn() as c:
+        dup = c.execute(
+            "SELECT id FROM vagas WHERE lower(titulo)=lower(?) AND lower(empresa)=lower(?)",
+            (titulo.strip(), empresa.strip())).fetchone()
+        if dup:
+            return f"Essa vaga já existe como #{dup['id']}. Nada foi duplicado."
         cur = c.execute(
             "INSERT INTO vagas (titulo, empresa, link, local, modalidade, salario, tecnologias,"
             " observacoes, criado_em, atualizado_em) VALUES (?,?,?,?,?,?,?,?,?,?)",
@@ -157,6 +162,32 @@ def followups_pendentes(dias: int = 7) -> str:
     if not rows:
         return f"Nenhuma candidatura parada há {dias}+ dias."
     return "\n".join(f"{_fmt(r)} - sem novidades desde {r['atualizado_em']}" for r in rows)
+
+
+@mcp.tool()
+def remover_vaga(id: int) -> str:
+    """Apaga uma vaga pelo número (id). Não dá para desfazer."""
+    with conn() as c:
+        r = c.execute("SELECT titulo, empresa FROM vagas WHERE id = ?", (id,)).fetchone()
+        if not r:
+            return f"Vaga #{id} não encontrada."
+        c.execute("DELETE FROM vagas WHERE id = ?", (id,))
+    return f"Vaga #{id} removida: {r['titulo']} @ {r['empresa']}."
+
+
+@mcp.tool()
+def remover_duplicadas() -> str:
+    """Remove vagas repetidas (mesmo título e mesma empresa, sem diferenciar maiúsculas).
+    Mantém a mais antiga (menor id) de cada grupo."""
+    with conn() as c:
+        ids = [r["id"] for r in c.execute(
+            "SELECT id FROM vagas WHERE id NOT IN ("
+            "SELECT MIN(id) FROM vagas GROUP BY lower(titulo), lower(empresa))")]
+        for i in ids:
+            c.execute("DELETE FROM vagas WHERE id = ?", (i,))
+    if not ids:
+        return "Nenhuma vaga duplicada encontrada."
+    return f"{len(ids)} duplicada(s) removida(s): " + ", ".join(f"#{i}" for i in ids) + "."
 
 
 @mcp.tool()
